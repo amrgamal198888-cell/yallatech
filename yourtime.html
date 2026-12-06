@@ -56,6 +56,61 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   <div class="side r"><div class="list" id="list"></div></div>
 </div>
 
+<style>
+.desk{display:none;width:min(1180px,100%);aspect-ratio:16/10;background:#1d1b2e;border-radius:22px;padding:14px;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.stage.admin{grid-template-columns:minmax(0,1fr) auto}
+.stage.admin .phone,.stage.admin .side:first-child{display:none}
+.stage.admin .desk{display:block}
+.dash{width:100%;height:100%;border-radius:12px;background:#F6F5F1;color:var(--ink);display:grid;grid-template-columns:200px minmax(0,1fr);overflow:hidden;text-align:right;font-size:14px}
+.dside{background:var(--ink);color:#E5E2F3;padding:18px 14px;display:flex;flex-direction:column;gap:4px}
+.dside .brand{font-size:16px;margin-bottom:16px;direction:ltr;justify-content:flex-end}
+.dside a{padding:9px 12px;border-radius:10px;color:#B9B5CF;text-decoration:none;font-weight:600}
+.dside a.on{background:var(--v);color:#fff}
+.dmain{padding:18px 22px;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;line-height:1.2}
+.kpi small{color:#0E8A5F;font-weight:700}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;min-height:0}
+.panel{background:#fff;border-radius:16px;padding:14px;min-height:0;overflow:hidden}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:10px}
+.bars div{flex:1;display:grid;justify-items:center;gap:4px;font-size:11px;color:var(--mute);height:100%;align-content:end}
+.bars i{width:100%;border-radius:8px 8px 4px 4px;background:var(--v2);display:block}
+.bars div:last-child i{background:var(--lime)}
+.dt{width:100%;border-collapse:collapse;font-size:12.5px}
+.dt th{color:var(--mute);font-weight:600;text-align:right;padding:6px;border-bottom:1px solid var(--line)}
+.dt td{padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+@media(max-width:1000px){.desk{aspect-ratio:auto;height:auto}.dash{grid-template-columns:1fr}.dside{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.dgrid{grid-template-columns:1fr}}
+</style>
+<div id="deskhost" hidden>
+<div class="desk"><div class="dash">
+  <div class="dside"><div class="brand">Your Time <svg width="30" height="30"><use href="#logo"/></svg></div>
+    <a class="on">الرئيسية</a><a>الطلبات</a><a>المناديب</a><a>العملاء</a><a>الخدمات</a><a>الباقات</a><a>عروض الشركاء</a><a>التقارير</a><a>الإعدادات</a>
+    <button data-go="home" style="margin-top:auto;color:var(--lime);font-weight:700;text-align:right;padding:9px 12px">← رجوع لتطبيق العميل</button></div>
+  <div class="dmain">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:20px">لوحة تحكم الإدارة</b><div style="color:var(--mute);font-size:12px">بيانات تجريبية للعرض</div></div><span class="pill" style="background:#F4FFD1;color:#5A7000">● 46 مندوب متاح الآن</span></div>
+    <div class="kpis">
+      <div class="kpi"><span style="color:var(--mute)">طلبات اليوم</span><b>284</b><small>+12% عن أمس</small></div>
+      <div class="kpi"><span style="color:var(--mute)">متوسط وقت التنفيذ</span><b>38 دقيقة</b><small>-4 دقايق</small></div>
+      <div class="kpi"><span style="color:var(--mute)">مشتركين نشطين</span><b>1,920</b><small>+86 الأسبوع ده</small></div>
+      <div class="kpi"><span style="color:var(--mute)">إيرادات الشهر</span><b>182,400 ر.س</b><small>+9% عن الشهر اللي فات</small></div>
+    </div>
+    <div class="dgrid">
+      <div class="panel"><b>الطلبات آخر 7 أيام</b>
+        <div class="bars">${'__BARS__'}</div></div>
+      <div class="panel"><b>طلبات جارية</b>
+        <table class="dt"><tr><th>#</th><th>الخدمة</th><th>المندوب</th><th>الحالة</th></tr>
+        <tr><td>1042</td><td>صيدلية</td><td>محمد</td><td><span class="pill" style="background:#F4FFD1;color:#5A7000">في الطريق</span></td></tr>
+        <tr><td>1041</td><td>حجز صيانة</td><td>—</td><td><span class="pill" style="background:#EDE8FF;color:#4B2BD6">محجوز</span></td></tr>
+        <tr><td>1040</td><td>توصيل</td><td>خالد</td><td><span class="pill" style="background:#FFF1E5;color:#D9660B">بيشتري</span></td></tr>
+        <tr><td>1039</td><td>معاملة</td><td>سعد</td><td><span class="pill" style="background:#F4FFD1;color:#5A7000">في الطريق</span></td></tr>
+        <tr><td>1038</td><td>هدايا</td><td>فهد</td><td><span class="pill" style="background:#EEF0F4;color:#6B6880">اتسلّم</span></td></tr>
+        </table></div>
+    </div>
+  </div>
+</div></div>
+</div>
+
 <svg width="0" height="0" style="position:absolute">
   <defs>
     <symbol id="logo" viewBox="0 0 64 64">
@@ -218,10 +273,14 @@ partner:{t:'تطبيق المندوب',h:()=>`<div class="v dark">
   <div class="sm" style="margin-top:16px;text-align:center">بيتقفل العرض بعد 0:45</div>
   </div>`}
 };
-const order=['splash','login','home','chat','track','plans','orders','partner'];
-const view=document.getElementById('view'),list=document.getElementById('list'),scr=document.getElementById('scr'),sb=document.getElementById('sb');
+S.admin={t:'لوحة تحكم الإدارة',h:()=>''};
+const order=['splash','login','home','chat','track','plans','orders','partner','admin'];
+const view=document.getElementById('view'),list=document.getElementById('list'),scr=document.getElementById('scr'),sb=document.getElementById('sb'),stage=document.getElementById('stage');
+const host=document.getElementById('deskhost');
+host.innerHTML=host.innerHTML.replace("${'__BARS__'}",[['السبت',180],['الأحد',205],['الاثنين',198],['الثلاثاء',232],['الأربعاء',221],['الخميس',268],['الجمعة',284]].map(([d,n])=>`<div><span style="font-weight:700;color:var(--ink)">${n}</span><i style="height:${Math.round(n/284*110)}px"></i>${d}</div>`).join(''));
+stage.insertBefore(host.firstElementChild,stage.lastElementChild);
 list.innerHTML=order.map((k,i)=>`<button data-go="${k}">${S[k].t}<span>${i+1}</span></button>`).join('');
-const go=k=>{if(!S[k])k='splash';view.innerHTML=S[k].h();const dark=k==='splash'||k==='partner';sb.style.color=dark?'#fff':'#141226';
+const go=k=>{if(!S[k])k='splash';stage.classList.toggle('admin',k==='admin');view.innerHTML=S[k].h();const dark=k==='splash'||k==='partner';sb.style.color=dark?'#fff':'#141226';
  list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===k));try{history.replaceState(null,'','#'+k)}catch(e){}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
 go((location.hash||'').slice(1)||'splash');
